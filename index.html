@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d35">
+  <meta name="description" content="节制小家邀请你来参加最后一趴。12月1日，Koinonia。">
+  <title>最后一趴 · 邀请函</title>
+  <style>
+    :root { color-scheme: light; --pine: #173d35; --pine-light: #2b5147; --paper: #fffdf7; --gold: #d2ae70; --ink: #253b34; --muted: #77827b; }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--pine); }
+    body { min-height: 100vh; min-height: 100dvh; margin: 0; padding: 26px 16px; display: grid; place-items: center; overflow-x: hidden; color: var(--paper); font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; background: radial-gradient(ellipse at 15% 12%, rgba(210,174,112,.15), transparent 34%), radial-gradient(ellipse at 88% 84%, rgba(211,229,205,.12), transparent 36%), linear-gradient(145deg, #173d35, #102e29); }
+    .scene { width: min(100%, 520px); text-align: center; }
+    .brand { margin: 0 0 30px; color: var(--gold); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 14px; letter-spacing: .28em; }
+    h1 { margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: clamp(28px, 7vw, 38px); font-weight: 400; letter-spacing: .12em; line-height: 1.6; }
+    .hint { margin: 9px 0 42px; color: rgba(255,253,247,.72); font-size: 13px; letter-spacing: .12em; }
+    .envelope-button { position: relative; display: block; width: min(82vw, 330px); height: min(55vw, 220px); min-height: 176px; max-height: 220px; margin: 0 auto; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; perspective: 900px; -webkit-tap-highlight-color: transparent; }
+    .envelope-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 10px; border-radius: 8px; }
+    .envelope { position: absolute; inset: 0; overflow: hidden; border-radius: 5px; background: #e9d8b7; box-shadow: 0 24px 52px rgba(0,0,0,.29), 0 2px 5px rgba(0,0,0,.12); transition: transform .25s ease, box-shadow .25s ease; }
+    .envelope-button:hover .envelope { transform: translateY(-4px); box-shadow: 0 30px 58px rgba(0,0,0,.32), 0 2px 5px rgba(0,0,0,.12); }
+    .envelope::before, .envelope::after { position: absolute; z-index: 2; inset: 0; content: ""; pointer-events: none; }
+    .envelope::before { background: linear-gradient(140deg, #f4e7cc, #deca9f); clip-path: polygon(0 0, 50% 58%, 0 100%); }
+    .envelope::after { background: linear-gradient(220deg, #f1e2c2, #d8c293); clip-path: polygon(100% 0, 50% 58%, 100% 100%); }
+    .envelope-back { position: absolute; inset: 0; background: linear-gradient(160deg, #f5e8ce, #dfcca5); }
+    .envelope-paper { position: absolute; z-index: 1; left: 8%; right: 8%; bottom: 7px; height: 76%; display: grid; align-content: start; gap: 9px; padding: 18px 14px; color: var(--pine); background: #fffdf7; border: 1px solid rgba(200,159,87,.28); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; transition: transform .55s cubic-bezier(.2,.75,.25,1); }
+    .envelope-paper span:first-child { color: #a8844e; font-size: 11px; letter-spacing: .22em; }
+    .envelope-paper span:last-child { font-size: 18px; letter-spacing: .12em; }
+    .flap { position: absolute; z-index: 4; inset: 0 0 auto; height: 62%; background: linear-gradient(160deg, #f7ebd2, #e4d1aa); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .55s ease, z-index 0s .26s; backface-visibility: hidden; }
+    .seal { position: absolute; z-index: 5; top: 49%; left: 50%; width: 56px; height: 56px; display: grid; place-items: center; color: #fff8e7; background: #9f563d; border: 2px solid rgba(255,248,231,.75); border-radius: 50%; box-shadow: 0 2px 7px rgba(54,32,19,.24); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 18px; letter-spacing: .08em; transform: translate(-50%, -50%); transition: opacity .2s ease, transform .25s ease; }
+    .envelope-button.is-opening .flap { z-index: 1; transform: rotateX(180deg); }
+    .envelope-button.is-opening .envelope-paper { z-index: 3; transform: translateY(-64%); }
+    .envelope-button.is-opening .seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+    .tap-label { display: inline-block; margin-top: 26px; color: rgba(255,253,247,.88); font-size: 13px; letter-spacing: .2em; }
+    .tap-label::after { content: "　↓"; color: var(--gold); }
+    dialog { width: min(500px, calc(100% - 28px)); max-width: 500px; max-height: calc(100dvh - 28px); overflow: auto; padding: 0; color: var(--ink); background: transparent; border: 0; outline: none; }
+    dialog::backdrop { background: rgba(8, 23, 20, .76); backdrop-filter: blur(5px); animation: backdrop-in .25s ease both; }
+    dialog[open] { animation: card-in .48s cubic-bezier(.2,.75,.25,1) both; }
+    .card { position: relative; overflow: hidden; padding: clamp(35px, 9vw, 58px) clamp(23px, 8vw, 52px) 34px; text-align: center; background: radial-gradient(circle at 0 0, rgba(200,159,87,.11), transparent 27%), var(--paper); border: 1px solid rgba(255,255,255,.6); border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,.32); }
+    .card::before, .card::after { position: absolute; z-index: 0; content: ""; width: 175px; height: 175px; border: 1px solid rgba(200,159,87,.22); border-radius: 50%; pointer-events: none; }
+    .card::before { top: -123px; left: -105px; box-shadow: 0 0 0 13px rgba(200,159,87,.045), 0 0 0 27px rgba(200,159,87,.035); }
+    .card::after { right: -125px; bottom: -122px; box-shadow: 0 0 0 13px rgba(200,159,87,.045), 0 0 0 27px rgba(200,159,87,.035); }
+    .close { position: absolute; z-index: 2; top: 13px; right: 15px; width: 38px; height: 38px; color: var(--pine); background: transparent; border: 1px solid rgba(23,61,53,.18); border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
+    .card-content { position: relative; z-index: 1; }
+    .ornament { width: 46px; height: 46px; margin: 0 auto 18px; display: grid; place-items: center; color: #b58b4c; border: 1px solid rgba(200,159,87,.68); border-radius: 50%; font-size: 17px; }
+    .eyebrow { margin: 0 0 12px; color: #a8844e; font-family: Georgia, "Times New Roman", serif; font-size: 11px; letter-spacing: .27em; text-transform: uppercase; }
+    .card h2 { margin: 0; color: var(--pine); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: clamp(30px, 8vw, 42px); font-weight: 500; letter-spacing: .08em; line-height: 1.5; }
+    .subtitle { margin: 9px 0 23px; color: var(--pine-light); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 14px; letter-spacing: .13em; }
+    .divider { display: flex; align-items: center; gap: 12px; width: min(100%, 210px); margin: 0 auto 23px; color: #b58b4c; font-size: 13px; }
+    .divider::before, .divider::after { height: 1px; flex: 1; content: ""; background: rgba(200,159,87,.42); }
+    .details { display: grid; gap: 16px; margin: 0; }
+    .detail { display: grid; gap: 5px; }
+    .label { color: var(--muted); font-size: 10px; letter-spacing: .2em; }
+    .value { color: var(--ink); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 18px; letter-spacing: .05em; }
+    .value small { color: var(--muted); font-family: inherit; font-size: 12px; letter-spacing: .04em; }
+    .closing { margin: 24px 0 0; color: var(--muted); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 13px; letter-spacing: .1em; line-height: 1.9; }
+    .signature { margin: 10px 0 0; color: var(--pine-light); font-size: 12px; letter-spacing: .14em; }
+    @keyframes card-in { from { opacity: 0; transform: translateY(30px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 390px) { .hint { margin-bottom: 34px; } .envelope-button { width: min(84vw, 300px); } .value { font-size: 16px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <p class="brand">节制小家</p>
+    <h1>有一封邀请<br>等你开启</h1>
+    <p class="hint">为你珍藏的一晚相聚</p>
+    <button class="envelope-button" id="openInvitation" type="button" aria-label="打开节制小家的邀请函" aria-haspopup="dialog" aria-expanded="false" aria-controls="invitation">
+      <span class="envelope" aria-hidden="true">
+        <span class="envelope-back"></span>
+        <span class="envelope-paper"><span>节制小家 诚邀</span><span>最后一趴</span></span>
+        <span class="flap"></span>
+        <span class="seal">小家</span>
+      </span>
+    </button>
+    <span class="tap-label">轻触信封，打开邀请函</span>
+  </main>
+
+  <dialog id="invitation" aria-labelledby="invitationTitle">
+    <article class="card">
+      <button class="close" id="closeInvitation" type="button" aria-label="关闭邀请函">×</button>
+      <div class="card-content">
+        <div class="ornament" aria-hidden="true">✳</div>
+        <p class="eyebrow">A little gathering, a lasting memory</p>
+        <h2 id="invitationTitle">最后一趴</h2>
+        <p class="subtitle">一起把这一晚过得热热闹闹</p>
+        <div class="divider" aria-hidden="true">✦</div>
+        <section class="details" aria-label="聚会信息">
+          <div class="detail"><span class="label">日期 DATE</span><span class="value">2026年12月1日 <small>星期二</small></span></div>
+          <div class="detail"><span class="label">时间 TIME</span><span class="value">晚上 6:30 — 9:30</span></div>
+          <div class="detail"><span class="label">地点 LOCATION</span><span class="value">Koinonia</span></div>
+        </section>
+        <p class="closing">盼望和你一起，<br>为这段相聚留下美好回忆。</p>
+        <p class="signature">节制小家 敬邀</p>
+      </div>
+    </article>
+  </dialog>
+
+  <script>
+    const openButton = document.getElementById("openInvitation");
+    const dialog = document.getElementById("invitation");
+    const closeButton = document.getElementById("closeInvitation");
+    let openTimer;
+
+    openButton.addEventListener("click", () => {
+      if (dialog.open) return;
+      openButton.classList.add("is-opening");
+      openButton.setAttribute("aria-expanded", "true");
+      openButton.disabled = true;
+      openTimer = window.setTimeout(() => {
+        dialog.showModal();
+        closeButton.focus();
+        openButton.disabled = false;
+      }, 420);
+    });
+
+    function closeInvitation() {
+      if (dialog.open) dialog.close();
+    }
+
+    closeButton.addEventListener("click", closeInvitation);
+    dialog.addEventListener("close", () => {
+      window.clearTimeout(openTimer);
+      openButton.classList.remove("is-opening");
+      openButton.setAttribute("aria-expanded", "false");
+      openButton.focus();
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeInvitation();
+    });
+  </script>
+</body>
+</html>
