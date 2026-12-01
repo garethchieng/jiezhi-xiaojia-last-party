@@ -480,6 +480,40 @@
     .outro-thanks .thanks-eyebrow { margin: 0 0 5px; color: #a17d46; font-family: Georgia, serif; font-size: 9px; letter-spacing: .3em; }
     .outro-thanks h3 { margin: 0 0 6px; color: #17362c; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 23px; font-weight: 500; letter-spacing: .16em; }
     .outro-thanks p:last-child { margin: 0; color: #766548; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 12px; line-height: 1.9; letter-spacing: .06em; }
+    .memory-photo {
+      width: min(100%, 520px);
+      margin: 15px auto 0;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .memory-photo.is-visible { animation: photo-reveal .9s cubic-bezier(.18,.8,.2,1) both; }
+    .memory-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center 43%;
+      border: 1px solid rgba(173,133,70,.88);
+      outline: 1px solid rgba(173,133,70,.34);
+      outline-offset: 4px;
+      box-shadow: 0 8px 24px rgba(42,35,23,.18);
+    }
+    .memory-photo figcaption {
+      margin-top: 10px;
+      color: #8a714b;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+    .outro-screen.has-photo .outro-scene {
+      height: min(30vh, 225px);
+      min-height: 140px;
+      transition: height .8s ease;
+    }
+    @keyframes photo-reveal { to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      .memory-photo.is-visible { animation: none; opacity: 1; transform: none; }
+    }
     .outro-return {
       margin-top: 16px;
       padding: 9px 17px;
@@ -685,6 +719,10 @@
         <p class="thanks-eyebrow">WITH GRATITUDE</p>
         <h3>谢谢你</h3>
         <p>谢谢你陪节制小家走过这一程。<br>感恩相遇，愿你前路有光。</p>
+        <figure class="memory-photo" id="memoryPhoto">
+          <img src="last-gathering-photo.jpeg" alt="节制小家成员一起留下的合照">
+          <figcaption>珍藏这一程，一起走过的时光</figcaption>
+        </figure>
       </div>
       <button class="outro-return" id="returnInvitation" type="button">回看邀请函</button>
     </div>
@@ -698,10 +736,12 @@
     const journeyButton = document.getElementById("beginJourney");
     const outro = document.getElementById("outro");
     const thankYou = document.getElementById("thankYou");
+    const memoryPhoto = document.getElementById("memoryPhoto");
     const returnButton = document.getElementById("returnInvitation");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let openTimer;
     let thankYouTimer;
+    let memoryPhotoTimer;
 
     openButton.addEventListener("click", () => {
       if (dialog.open) return;
@@ -743,6 +783,10 @@
         thankYouTimer = window.setTimeout(() => {
           thankYou.hidden = false;
           requestAnimationFrame(() => thankYou.classList.add("is-visible"));
+          memoryPhotoTimer = window.setTimeout(() => {
+            memoryPhoto.classList.add("is-visible");
+            outro.classList.add("has-photo");
+          }, reducedMotion ? 50 : 1300);
         }, reducedMotion ? 250 : 8700);
         journeyButton.disabled = false;
       }, reducedMotion ? 20 : 900);
@@ -750,8 +794,11 @@
 
     returnButton.addEventListener("click", () => {
       window.clearTimeout(thankYouTimer);
+      window.clearTimeout(memoryPhotoTimer);
       outro.classList.remove("is-active", "journey-started");
+      outro.classList.remove("has-photo");
       thankYou.classList.remove("is-visible");
+      memoryPhoto.classList.remove("is-visible");
       thankYou.hidden = true;
       window.setTimeout(() => {
         outro.hidden = true;
